@@ -1,6 +1,6 @@
 const baseCors = require("cors");
 
-const whiteListOrigins = ["http://localhost:5172", "https://videobelajar.vercel.app"];
+const whiteListOrigins = ["http://localhost:5173", "https://videobelajar.vercel.app"];
 
 const cors = baseCors({
   origin: (origin, callback) => {

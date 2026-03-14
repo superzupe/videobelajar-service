@@ -6,14 +6,13 @@ const jwt = require("jsonwebtoken");
 
 const register = async (req, res, next) => {
   try {
-    const { fullname, username, email, password } = req.body;
+    const { name, email, password } = req.body;
 
     const hashPassword = await bcrypt.hash(password, 10);
     const activationToken = crypto.randomBytes(32).toString("hex");
 
     await UserModel.create({
-      fullname,
-      username,
+      name,
       email,
       password: hashPassword,
       activation_token: activationToken,
@@ -25,7 +24,7 @@ const register = async (req, res, next) => {
     await sendEmail({
       to: email,
       subject: "Aktivasi akun My Course",
-      html: `<p>Hallo <b>${fullname}</b>,</p>
+      html: `<p>Hallo <b>${name}</b>,</p>
          <p>Klik <a href="${activationLink}">link ini</a> untuk aktivasi akunmu</p>`,
     });
 
@@ -38,7 +37,7 @@ const register = async (req, res, next) => {
     if (err.name === "SequelizeUniqueConstraintError") {
       return res
         .status(400)
-        .json({ message: "Email atau username tidak valid." });
+        .json({ message: "Email sudah digunakan." });
     }
     console.error(err);
     next(err);
@@ -99,7 +98,7 @@ const login = async (req, res, next) => {
     }
 
     //kalo cocok semua buat token nya
-    const payload = { userId: user.id, name: user.fullname, email: user.email };
+    const payload = { userId: user.id, name: user.name, email: user.email };
 
     const token = jwt.sign(payload, process.env.JWT_SECRET, {
       expiresIn: process.env.JWT_EXPIRES_IN,

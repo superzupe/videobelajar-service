@@ -10,17 +10,9 @@ module.exports = {
         autoIncrement: true,
         primaryKey: true,
       },
-      photo: {
-        type: Sequelize.STRING,
-      },
-      fullname: {
+      name: {
         type: Sequelize.STRING,
         allowNull: false,
-      },
-      username: {
-        type: Sequelize.STRING,
-        allowNull: false,
-        unique: true,
       },
       email: {
         type: Sequelize.STRING,
@@ -30,6 +22,14 @@ module.exports = {
       password: {
         type: Sequelize.STRING,
         allowNull: false,
+      },
+      role: {
+        type: Sequelize.ENUM("student", "tutor", "admin"),
+        defaultValue: "student",
+        allowNull: false,
+      },
+      avatar: {
+        type: Sequelize.STRING,
       },
       status: {
         type: Sequelize.ENUM("pending", "active"),

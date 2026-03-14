@@ -1,39 +1,41 @@
-const { Product: ProductModel } = require("../models");
-const { Op } = require("sequelize");
+//NON AKTIF, KARENA BELUM ADA MODEL COURSE
 
-const showCourses = async (req, res, next) => {
-  try {
-    const { topic } = req.params;
-    const { search, sortBy, order } = req.query;
+// const { Product: ProductModel } = require("../models");
+// const { Op } = require("sequelize");
 
-    const where = {};
-    if (topic) where.category = topic;
+// const showCourses = async (req, res, next) => {
+//   try {
+//     const { topic } = req.params;
+//     const { search, sortBy, order } = req.query;
 
-    if (search) {
-      const keywords = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      where[Op.or] = keywords.flatMap((word) => [
-        { title: { [Op.like]: `%${word}%` } },
-        { description: { [Op.like]: `%${word}%` } },
-      ]);
-    }
+//     const where = {};
+//     if (topic) where.category = topic;
 
-    const result = await ProductModel.findAll({
-      where,
-      order: [[sortBy || "created_at", order|| "ASC"  ]],
-    });
+//     if (search) {
+//       const keywords = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+//       where[Op.or] = keywords.flatMap((word) => [
+//         { title: { [Op.like]: `%${word}%` } },
+//         { description: { [Op.like]: `%${word}%` } },
+//       ]);
+//     }
 
-    if (result.length === 0) {
-      return res.status(404).json({
-        message: "Course tidak ditemukan.",
-      });
-    }
+//     const result = await ProductModel.findAll({
+//       where,
+//       order: [[sortBy || "created_at", order|| "ASC"  ]],
+//     });
 
-    return res
-      .status(200)
-      .json({ message: "Ini course yang kamu inginkan", data: result });
-  } catch (err) {
-    next(err);
-  }
-};
+//     if (result.length === 0) {
+//       return res.status(404).json({
+//         message: "Course tidak ditemukan.",
+//       });
+//     }
 
-module.exports = showCourses;
+//     return res
+//       .status(200)
+//       .json({ message: "Ini course yang kamu inginkan", data: result });
+//   } catch (err) {
+//     next(err);
+//   }
+// };
+
+// module.exports = showCourses;

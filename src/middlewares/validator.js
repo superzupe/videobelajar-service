@@ -1,4 +1,3 @@
-const { Op } = require("sequelize");
 const { User: UserModel } = require("../models");
 
 /**
@@ -8,12 +7,12 @@ const { User: UserModel } = require("../models");
  */
 const validateRegister = async (req, res, next) => {
   try {
-    const { fullname, username, email, password } = req.body;
+    const { name, email, password } = req.body;
 
     // 1. required
-    if (!fullname || !username || !email || !password) {
+    if (!name || !email || !password) {
       return res.status(400).json({
-        message: "fullname, username, email, dan password harus terisi.",
+        message: "name, email, dan password harus terisi.",
       });
     }
 
@@ -33,18 +32,23 @@ const validateRegister = async (req, res, next) => {
     }
 
     // 4. unique check (cek error express)
-    const existUser = await UserModel.findOne({
-      where: { [Op.or]: [{ email }, { username }] },
-    });
-    if (existUser) {
-      return res.status(400).json({
-        message: "Email atau username tidak valid.",
+    //DEBUG FRIENDLY: cek error sequelize unique constraint, kalau email sudah ada di db, dia bakal error, nah kita tangkep errornya disini, terus kasih response yang lebih informatif ke usernya
+    try {
+      const existUser = await UserModel.findOne({
+        where: { email },
       });
+      if (existUser) {
+        return res.status(400).json({
+          message: "Email sudah digunakan.",
+        });
+      }
+    } catch (error) {
+      console.log("DAPET ERRORNYA NIH:", error.message);
+      next(error);
     }
 
     // 5. sanitize
-    req.body.fullname = fullname.trim();
-    req.body.username = username.trim();
+    req.body.name = name.trim();
     req.body.email = email.toLowerCase().trim();
     req.body.password = password.trim();
 

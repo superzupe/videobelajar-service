@@ -13,15 +13,9 @@ module.exports = (sequelize, DataTypes) => {
   }
   User.init(
     {
-      photo: DataTypes.STRING,
-      fullname: {
+      name: {
         type: DataTypes.STRING,
         allowNull: false,
-      },
-      username: {
-        type: DataTypes.STRING,
-        allowNull: false,
-        unique: true,
       },
       email: {
         type: DataTypes.STRING,
@@ -32,6 +26,11 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING,
         allowNull: false,
       },
+      role: { 
+        type: DataTypes.ENUM("student", "tutor", "admin"),
+        defaultValue: "student",
+      },
+      avatar: DataTypes.STRING,
       status: { 
         type: DataTypes.ENUM("pending", "active"),
         defaultValue: "pending",

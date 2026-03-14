@@ -12,13 +12,13 @@ const showProfile = async (req, res, next) => {
 
     const payload = {
       id: user.id,
-      photo: user.photo,
-      fullname: user.fullname,
-      username: user.username,
+      name: user.name,
       email: user.email,
       status: user.status,
+      role: user.role,
+      avatar: user.avatar,
     };
-
+console.log("Data User:", user);
     return res.status(200).json(payload);
   } catch (err) {
     next(err);
@@ -42,7 +42,7 @@ const uploadPhoto = async (req, res, next) => {
     console.log(file);
 
     const imageUrl = `${req.protocol}://${req.get("host")}/uploads/${file.filename}`;
-    await user.update({ photo: imageUrl });
+    await user.update({ avatar: imageUrl });
 
     return res.status(201).json({
       message: "Upload foto berhasil.",
